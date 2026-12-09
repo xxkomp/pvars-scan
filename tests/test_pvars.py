@@ -23,6 +23,11 @@ class ScannerTest(unittest.TestCase):
         self.assertEqual(scan.used, ('tone',))
         self.assertEqual(scan.unused, ('audience',))
 
+    def test_multiple_declaration_comments(self):
+        scan = scan_text('<!-- vars: tone -->\n<!-- vars: audience -->\n${tone}\n')
+        self.assertEqual(scan.declared, ('tone', 'audience'))
+        self.assertEqual(scan.unused, ('audience',))
+
     def test_no_declaration_has_no_unused(self):
         scan = scan_text('Only ${product} here.')
         self.assertEqual(scan.declared, ())
